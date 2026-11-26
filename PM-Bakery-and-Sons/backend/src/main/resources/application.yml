@@ -1,0 +1,50 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/pm_bakery?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:pm_user}
+    password: ${DB_PASSWORD:pm_local_password}
+  data:
+    redis:
+      repositories:
+        enabled: false
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  jpa:
+    hibernate:
+      ddl-auto: update # Local development only: use Flyway migrations + validate in production
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  otp:
+    hash-secret: ${OTP_HASH_SECRET:LOCAL_ONLY_CHANGE_TO_RANDOM_SECRET_BEFORE_DEPLOYMENT_0123456789}
+    msg91-auth-key: ${OTP_MSG91_AUTH_KEY:}
+    msg91-flow-id: ${OTP_MSG91_FLOW_ID:}
+  shop-time-zone: ${SHOP_TIME_ZONE:Asia/Kolkata}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET:REPLACE_ME_WITH_A_LONG_RANDOM_64_CHARACTER_SECRET_BEFORE_DEPLOYMENT}
+  admin-email: ${ADMIN_EMAIL:admin@pmbakery.local}
+  admin-password: ${ADMIN_PASSWORD:ChangeThisAdminPassword123!}
+  public-base-url: ${PUBLIC_API_BASE_URL:http://localhost:8080}
+  notifications:
+    enabled: ${NOTIFICATIONS_ENABLED:false}
+    owner-phone: ${OWNER_PHONE:}
+    whatsapp-token: ${WHATSAPP_ACCESS_TOKEN:}
+    whatsapp-phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    whatsapp-template: ${WHATSAPP_ORDER_TEMPLATE:pm_new_order}
+    whatsapp-language: ${WHATSAPP_TEMPLATE_LANGUAGE:en}
+    msg91-auth-key: ${MSG91_AUTH_KEY:}
+    msg91-flow-id: ${MSG91_FLOW_ID:}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    plan-id: ${RAZORPAY_PLAN_ID:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

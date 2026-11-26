@@ -1,0 +1,12 @@
+.env
+*.log
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+.DS_Store
+
+# Customer images stored locally while developing
+backend/uploads/
+/pm_bakery_backup.sql

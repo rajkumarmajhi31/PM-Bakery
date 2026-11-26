@@ -1,0 +1,6 @@
+# Local development only: never expose this profile publicly.
+server:
+  address: 127.0.0.1
+  error:
+    include-message: always
+    include-binding-errors: always
